@@ -106,6 +106,11 @@ curl http://localhost:8080/hello                      # public
 curl -u admin:admin http://localhost:8080/products    # rôle admin requis
 curl -u user:user http://localhost:8080/products      # 403
 curl http://localhost:8080/products                   # 401
+
+# Création puis suppression (admin)
+curl -u admin:admin -X POST -H 'Content-Type: application/json' \
+     -d '{"name":"Widget","price":9.9}' http://localhost:8080/products   # 201
+curl -u admin:admin -X DELETE http://localhost:8080/products/1           # 204
 ```
 
 Configuration : `src/main/resources/vidocq.properties`.
@@ -116,9 +121,23 @@ Les schémas ci-dessous sont générés par les skills **Archify**. Leurs source
 
 ### Cas 1 : sans servlet
 
-Les ressources REST sont servies par Cassini et la sécurité est portée par l'annotation `@RolesAllowed` sur les ressources.
+Les ressources REST sont servies par Cassini et la sécurité est portée par l'annotation `@RolesAllowed` sur les ressources. Cette piste n'est pas mise en œuvre dans ce projet (le schéma ci-dessous est une vue de principe : il affiche encore l'authentification Basic au lieu de JWT).
 
-![Architecture sans servlet](docs/architecture-de-l-application-todo-vidocq-0-5-0-light-v2.svg)
+Pour que `@RolesAllowed` ait un effet, il faut l'extension **`jwt-cervantes`** (MicroProfile JWT Auth) :
+
+```bash
+vidocq extension add jwt-cervantes
+# ou : ./mvnw vidocq:add-extension -Dextensions=jwt-cervantes
+```
+
+- dépendance Maven : `io.vidocq.runtime.extensions.microprofile:vidocq-runtime-cervantes-jwt-extension` ;
+- `module-info.java` : `requires io.vidocq.runtime.extensions.microprofile.cervantes;` ;
+- la commande ajoute aussi l'extension Config (`vidocq-runtime-ravel-config-extension`) et Cassini REST si elle manque ;
+- sans clé déclarée dans `vidocq.properties`, aucun jeton n'est lu.
+
+Voir la [documentation Cervantes](https://doc.vidocq.dev/cervantes/dev/integration).
+
+![Architecture sans servlet](docs/architecture-de-l-application-todo-vidocq-0-5-0-light.svg)
 
 ### Cas 2 : avec servlets et `web.xml` (état actuel du projet)
 
@@ -153,10 +172,6 @@ Ce cas a aussi ajouté ces dépendances dans le `pom.xml` :
 - `vidocq-runtime-kerckhoffs-security-extension`
 - `cassini-servlet`
 
-### Autre approche : sans servlet ni `web.xml`
-
-Il existe une autre façon de procéder, sans passer par les servlets ni `web.xml` : activer **JWT** et utiliser directement l'annotation **`@RolesAllowed`** sur les ressources REST. Cette piste n'est pas mise en œuvre dans ce projet ; voir la [documentation Vidocq](https://doc.vidocq.dev/vidocq/) pour la configuration.
-
 ## Structure du projet
 
 ```
@@ -167,7 +182,14 @@ Il existe une autre façon de procéder, sans passer par les servlets ni `web.xm
 │   ├── module-info.java
 │   └── com/acme/todo/
 │       ├── TodoApplication.java           point d'entrée JAX-RS (@ApplicationPath("/"))
-│       └── HelloResource.java             GET /hello
+│       ├── HelloResource.java             GET /hello
+│       ├── product/
+│       │   ├── Product.java               produit (record)
+│       │   ├── CreateProductRequest.java  corps du POST /products (record)
+│       │   └── ProductResource.java       GET, GET /{id}, POST, DELETE /{id} sur /products
+│       └── security/
+│           ├── SecurityConfig.java        authentification Basic, utilisateurs en mémoire
+│           └── ErrorStatusServlet.java    pages d'erreur sans corps (/errors/<code>)
 ├── src/main/resources/
 │   ├── vidocq.properties                  configuration (port, rest.mode)
 │   └── WEB-INF/web.xml                    contraintes de sécurité et pages d'erreur
@@ -182,7 +204,7 @@ Il existe une autre façon de procéder, sans passer par les servlets ni `web.xm
 ./mvnw test
 ```
 
-`@VidocqTest` démarre l'application pour la classe de test et l'arrête après le dernier test. `ProductResourceTest` couvre notamment : 401 sans authentification (avec l'en-tête `WWW-Authenticate`), 403 pour un non-admin, réponses d'erreur sans corps HTML, 404, 415, le CRUD d'un admin sur `/products`, et `/hello` qui reste public.
+`@VidocqTest` démarre l'application pour la classe de test et l'arrête après le dernier test. `ProductResourceTest` couvre notamment : 401 sans authentification (avec l'en-tête `WWW-Authenticate`), 403 pour un non-admin, réponses d'erreur sans corps HTML, 404, 415, la création, la lecture et la suppression d'un produit par un admin sur `/products`, et `/hello` qui reste public.
 
 ## Documentation
 
