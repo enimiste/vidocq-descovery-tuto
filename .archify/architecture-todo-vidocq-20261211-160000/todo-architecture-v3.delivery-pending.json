@@ -1,8 +1,0 @@
-{
-  "schemaVersion": 1,
-  "command": "deliver",
-  "status": "pending",
-  "receiptId": "f50cd9bf-685b-470a-a795-239cbf0e60af",
-  "input": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-160000/candidate-v3.json",
-  "output": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-160000/todo-architecture-v3.html"
-}
