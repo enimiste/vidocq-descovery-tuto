@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/candidate.json",
+    "sha256": "eff3c76f479c4748af285139f77f4f68635a2e77caeeaf62b7ed24f94a255f4c",
+    "bytes": 5267
+  },
+  "artifact": {
+    "path": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/todo-architecture-v2.html",
+    "sha256": "5ab7c94fdff8659433bf57fe31784978e2246765822b753193c928f61c386f21",
+    "bytes": 954682
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/review-2/todo-architecture-v2.finalize.json",
+    "summaryReceipt": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/review-2/todo-architecture-v2.finalize-summary.json",
+    "browserCheckReceipt": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/review-2/todo-architecture-v2.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-11T15:46:32.852Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4819,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

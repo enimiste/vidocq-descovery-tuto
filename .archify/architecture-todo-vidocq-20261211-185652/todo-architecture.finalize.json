@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-11T17:57:01.172Z",
+  "specification": {
+    "path": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/candidate.json",
+    "sha256": "792bbc89efa3c6b251c24acb31b96b543780c10e3a6367e6bb6327a15ffd7e26",
+    "bytes": 5264
+  },
+  "artifact": {
+    "path": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/todo-architecture.html"
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "/opt/homebrew/Cellar/node@24/24.12.0/bin/node",
+        "/Users/neb/.claude_adservio_pro/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/candidate.json",
+        "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/todo-architecture.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "0e3a0db0-b5b2-4a12-ae4d-433d0594276e",
+        "stage": "render",
+        "type": "architecture",
+        "input": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/candidate.json",
+        "output": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/todo-architecture.html",
+        "error": "Output target changed while the rendered artifact was being prepared.",
+        "diagnostics": [
+          {
+            "code": "output/target-changed",
+            "severity": "error",
+            "message": "Output target changed while the rendered artifact was being prepared.",
+            "subject": {
+              "output": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/.archify-delivery-DqU8g3/todo-architecture.html"
+            },
+            "evidence": {
+              "relation": {
+                "code": "candidate-identity-changed",
+                "candidatePath": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/.archify-delivery-DqU8g3/.archify-render-20810-mxjafwf1-1.tmp",
+                "commitPath": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/.archify-delivery-DqU8g3/todo-architecture.html",
+                "publishedState": {
+                  "code": "candidate-changed-during-verification",
+                  "filePath": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/.archify-delivery-DqU8g3/todo-architecture.html"
+                },
+                "stagedState": {
+                  "code": "candidate-binding-match",
+                  "filePath": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/.archify-delivery-DqU8g3/.archify-render-20810-mxjafwf1-1.tmp",
+                  "links": 2
+                }
+              }
+            },
+            "supportedFixes": [
+              "retry after other processes stop replacing or redirecting the output path"
+            ]
+          }
+        ],
+        "provenance": "absent",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "output/target-changed",
+      "severity": "error",
+      "message": "Output target changed while the rendered artifact was being prepared.",
+      "subject": {
+        "output": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/.archify-delivery-DqU8g3/todo-architecture.html"
+      },
+      "evidence": {
+        "relation": {
+          "code": "candidate-identity-changed",
+          "candidatePath": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/.archify-delivery-DqU8g3/.archify-render-20810-mxjafwf1-1.tmp",
+          "commitPath": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/.archify-delivery-DqU8g3/todo-architecture.html",
+          "publishedState": {
+            "code": "candidate-changed-during-verification",
+            "filePath": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/.archify-delivery-DqU8g3/todo-architecture.html"
+          },
+          "stagedState": {
+            "code": "candidate-binding-match",
+            "filePath": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/.archify-delivery-DqU8g3/.archify-render-20810-mxjafwf1-1.tmp",
+            "links": 2
+          }
+        }
+      },
+      "supportedFixes": [
+        "retry after other processes stop replacing or redirecting the output path"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/todo-architecture.finalize.json",
+    "summaryReceipt": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-185652/todo-architecture.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-11T17:57:02.597Z",
+  "durationMs": 1424,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-11T15:46:32.852Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

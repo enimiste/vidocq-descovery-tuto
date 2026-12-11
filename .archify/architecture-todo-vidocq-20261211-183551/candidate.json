@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Architecture de l'application todo (Vidocq 0.5.0)",
+    "output": ".archify/architecture-todo-vidocq-20261211-183551/todo-architecture.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "client", "type": "external", "label": "Client HTTP", "sublabel": "curl / navigateur", "icon": "person" },
+    { "id": "chappe", "type": "cloud", "label": "Chappe", "sublabel": "serveur HTTP, pur Java 25", "tag": "vidocq.http.port=8080" },
+    { "id": "cassini", "type": "backend", "label": "Cassini REST", "sublabel": "JAX-RS, routage généré à la compilation", "tag": "rest.mode=auto" },
+    { "id": "hello", "type": "backend", "label": "HelloResource", "sublabel": "GET /hello", "tag": "public" },
+    { "id": "products", "type": "backend", "label": "ProductResource", "sublabel": "GET, GET /{id}, POST, DELETE /{id}", "tag": "@RolesAllowed admin" },
+    { "id": "store", "type": "database", "label": "productsStore", "sublabel": "ConcurrentHashMap, 3 produits" },
+    { "id": "jsonb", "type": "backend", "label": "Champollion JSON-B", "sublabel": "fournisseur d'entités par défaut" },
+    { "id": "vauban", "type": "backend", "label": "Vauban CDI", "sublabel": "beans @ApplicationScoped" },
+    { "id": "foy", "type": "cloud", "label": "Foy Servlet", "sublabel": "aucun servlet applicatif", "tag": "extension" },
+    { "id": "kerckhoffs", "type": "security", "label": "Kerckhoffs Security", "sublabel": "Basic realm todo, admin et user en mémoire", "tag": "SecurityConfig" },
+    { "id": "test", "type": "external", "label": "HelloResourceTest", "sublabel": "@VidocqTest (JUnit)" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "JVM 25, runtime Vidocq 0.5.0, module com.acme.todo", "wraps": ["chappe", "cassini", "hello", "products", "store", "jsonb", "vauban", "foy", "kerckhoffs"] }
+  ],
+  "connections": [
+    { "id": "c1", "from": "client", "to": "chappe", "label": "HTTP :8080", "variant": "emphasis" },
+    { "id": "c2", "from": "chappe", "to": "cassini", "label": "montage direct, hors Foy", "variant": "emphasis" },
+    { "id": "c3", "from": "cassini", "to": "hello", "label": "/hello" },
+    { "id": "c4", "from": "cassini", "to": "products", "label": "/products", "variant": "security" },
+    { "id": "c5", "from": "products", "to": "store", "label": "get / put / remove" },
+    { "id": "c6", "from": "cassini", "to": "jsonb", "label": "(dé)sérialise", "variant": "dashed" },
+    { "id": "c7", "from": "vauban", "to": "products", "label": "instancie", "variant": "dashed" },
+    { "id": "c8", "from": "chappe", "to": "foy", "label": "servlets seulement", "variant": "dashed" },
+    { "id": "c9", "from": "foy", "to": "kerckhoffs", "label": "login et contraintes", "variant": "security" },
+    { "id": "c10", "from": "test", "to": "hello", "label": "GET /hello", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "rose", "title": "Écart de sécurité (d'après la doc Vidocq)", "items": ["cassini-servlet est absent du pom et vidocq.rest.mode n'est pas défini (auto)", "Les ressources REST sont donc sur Chappe, hors de Foy : Kerckhoffs ne voit pas leurs requêtes", "@RolesAllowed(admin) sur /products ne serait pas appliqué ; à vérifier par un test", "Correctif : ajouter io.vidocq.cassini:cassini-servlet et poser vidocq.rest.mode=servlet"] },
+    { "dot": "cyan", "title": "Configuration actuelle", "items": ["vidocq.properties : seule la clé vidocq.http.port=8080", "Extensions : cassini-rest, foy-servlet, kerckhoffs-security ; Champollion JSON-B est ajouté automatiquement", "Aucun service de dev (vidocq-dev-services.json vide)"] },
+    { "dot": "amber", "title": "Persistance", "items": ["Aucune base de données", "Magasin statique en mémoire, perdu au redémarrage"] },
+    { "dot": "emerald", "title": "Tests", "items": ["Seul /hello est testé (1 test, succès)", "/products n'a aucun test, ni pour l'authentification, ni pour les rôles"] }
+  ]
+}

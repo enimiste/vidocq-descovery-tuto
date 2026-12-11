@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Architecture de l'application todo (Vidocq 0.5.0)",
+    "output": ".archify/architecture-todo-vidocq-20261211-185652/todo-architecture-v2.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Client HTTP",
+      "sublabel": "curl / navigateur",
+      "icon": "person"
+    },
+    {
+      "id": "chappe",
+      "type": "cloud",
+      "label": "Chappe",
+      "sublabel": "serveur HTTP, pur Java 25",
+      "tag": "vidocq.http.port=8080"
+    },
+    {
+      "id": "foy",
+      "type": "cloud",
+      "label": "Foy Servlet",
+      "sublabel": "contexte /, applique web.xml",
+      "tag": "extension"
+    },
+    {
+      "id": "webxml",
+      "type": "security",
+      "label": "web.xml",
+      "sublabel": "security-constraint /products/*",
+      "tag": "rôle admin"
+    },
+    {
+      "id": "kerckhoffs",
+      "type": "security",
+      "label": "Kerckhoffs Security",
+      "sublabel": "Basic, realm todo, users en mémoire",
+      "tag": "SecurityConfig"
+    },
+    {
+      "id": "cassini",
+      "type": "backend",
+      "label": "Cassini REST",
+      "sublabel": "cassini-servlet, @ApplicationPath /",
+      "tag": "rest.mode=auto"
+    },
+    {
+      "id": "hello",
+      "type": "backend",
+      "label": "HelloResource",
+      "sublabel": "GET /hello",
+      "tag": "public"
+    },
+    {
+      "id": "products",
+      "type": "backend",
+      "label": "ProductResource",
+      "sublabel": "GET, GET /{id}, POST, DELETE /{id}",
+      "tag": "protégé par web.xml"
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "productsStore",
+      "sublabel": "ConcurrentHashMap, 3 produits"
+    },
+    {
+      "id": "jsonb",
+      "type": "backend",
+      "label": "Champollion JSON-B",
+      "sublabel": "fournisseur d'entités par défaut"
+    },
+    {
+      "id": "vauban",
+      "type": "backend",
+      "label": "Vauban CDI",
+      "sublabel": "beans @ApplicationScoped"
+    },
+    {
+      "id": "test",
+      "type": "external",
+      "label": "Tests JUnit",
+      "sublabel": "Hello + ProductResource tests"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "JVM 25, runtime Vidocq 0.5.0, module com.acme.todo",
+      "wraps": [
+        "chappe",
+        "foy",
+        "webxml",
+        "kerckhoffs",
+        "cassini",
+        "hello",
+        "products",
+        "store",
+        "jsonb",
+        "vauban"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "client",
+      "to": "chappe",
+      "label": "HTTP :8080",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c2",
+      "from": "chappe",
+      "to": "foy",
+      "label": "requêtes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c3",
+      "from": "foy",
+      "to": "kerckhoffs",
+      "label": "login Basic",
+      "variant": "security"
+    },
+    {
+      "id": "c4",
+      "from": "foy",
+      "to": "webxml",
+      "label": "contraintes",
+      "variant": "security"
+    },
+    {
+      "id": "c5",
+      "from": "foy",
+      "to": "cassini",
+      "label": "si autorisé"
+    },
+    {
+      "id": "c6",
+      "from": "cassini",
+      "to": "hello",
+      "label": "/hello"
+    },
+    {
+      "id": "c7",
+      "from": "cassini",
+      "to": "products",
+      "label": "/products (admin)",
+      "variant": "security"
+    },
+    {
+      "id": "c8",
+      "from": "products",
+      "to": "store",
+      "label": "get / put / remove"
+    },
+    {
+      "id": "c9",
+      "from": "cassini",
+      "to": "jsonb",
+      "label": "JSON",
+      "variant": "dashed"
+    },
+    {
+      "id": "c10",
+      "from": "vauban",
+      "to": "products",
+      "label": "instancie",
+      "variant": "dashed"
+    },
+    {
+      "id": "c11",
+      "from": "test",
+      "to": "chappe",
+      "label": "requêtes HTTP",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Sécurité",
+      "items": [
+        "Contrainte d'accès dans WEB-INF/web.xml : /products et /products/* réservés au rôle admin",
+        "@RolesAllowed retiré : Kerckhoffs ne le lit pas sur du REST (il relève de Cervantes / MP-JWT)",
+        "Vérifié par tests : 401 sans identifiants ou mauvais mot de passe, 403 pour user, accès admin OK",
+        "admin/admin et user/user en clair dans SecurityConfig : démo seulement"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Configuration actuelle",
+      "items": [
+        "vidocq.properties : vidocq.http.port=8080 et vidocq.rest.mode=auto",
+        "cassini-servlet au pom et TodoApplication (@ApplicationPath /) : sans elle, 404",
+        "Champollion JSON-B ajouté automatiquement ; aucun service de dev"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Persistance",
+      "items": [
+        "Aucune base de données",
+        "Magasin statique en mémoire, perdu au redémarrage"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Tests",
+      "items": [
+        "10 tests, tous au vert",
+        "ProductResourceTest couvre l'authentification, les rôles et le CRUD de /products"
+      ]
+    }
+  ]
+}

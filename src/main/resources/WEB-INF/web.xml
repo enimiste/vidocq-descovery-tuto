@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="6.1">
+
+    <!-- Kerckhoffs decides from these constraints; @RolesAllowed on REST resources is not read by it. -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>products</web-resource-name>
+            <url-pattern>/products</url-pattern>
+            <url-pattern>/products/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>admin</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <security-role>
+        <role-name>admin</role-name>
+    </security-role>
+
+    <!-- REST answers for errors: status only, no HTML body. One entry per code, served by ErrorStatusServlet. -->
+    <error-page><error-code>400</error-code><location>/errors/400</location></error-page>
+    <error-page><error-code>401</error-code><location>/errors/401</location></error-page>
+    <error-page><error-code>403</error-code><location>/errors/403</location></error-page>
+    <error-page><error-code>404</error-code><location>/errors/404</location></error-page>
+    <error-page><error-code>405</error-code><location>/errors/405</location></error-page>
+    <error-page><error-code>406</error-code><location>/errors/406</location></error-page>
+    <error-page><error-code>409</error-code><location>/errors/409</location></error-page>
+    <error-page><error-code>415</error-code><location>/errors/415</location></error-page>
+    <error-page><error-code>422</error-code><location>/errors/422</location></error-page>
+    <error-page><error-code>500</error-code><location>/errors/500</location></error-page>
+    <error-page><error-code>503</error-code><location>/errors/503</location></error-page>
+</web-app>

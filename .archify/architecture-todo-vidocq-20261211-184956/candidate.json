@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Architecture de l'application todo (Vidocq 0.5.0)",
+    "output": ".archify/architecture-todo-vidocq-20261211-184956/todo-architecture.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "client", "type": "external", "label": "Client HTTP", "sublabel": "curl / navigateur", "icon": "person" },
+    { "id": "chappe", "type": "cloud", "label": "Chappe", "sublabel": "serveur HTTP, pur Java 25", "tag": "vidocq.http.port=8080" },
+    { "id": "foy", "type": "cloud", "label": "Foy Servlet", "sublabel": "contexte /, filtres et login", "tag": "extension" },
+    { "id": "kerckhoffs", "type": "security", "label": "Kerckhoffs Security", "sublabel": "Basic realm todo, admin et user en mémoire", "tag": "SecurityConfig" },
+    { "id": "cassini", "type": "backend", "label": "Cassini REST", "sublabel": "servlet cassini-servlet sur @ApplicationPath /", "tag": "rest.mode=auto" },
+    { "id": "hello", "type": "backend", "label": "HelloResource", "sublabel": "GET /hello", "tag": "sans rôle" },
+    { "id": "products", "type": "backend", "label": "ProductResource", "sublabel": "GET, GET /{id}, POST, DELETE /{id}", "tag": "@RolesAllowed admin" },
+    { "id": "store", "type": "database", "label": "productsStore", "sublabel": "ConcurrentHashMap, 3 produits" },
+    { "id": "jsonb", "type": "backend", "label": "Champollion JSON-B", "sublabel": "fournisseur d'entités par défaut" },
+    { "id": "vauban", "type": "backend", "label": "Vauban CDI", "sublabel": "beans @ApplicationScoped" },
+    { "id": "test", "type": "external", "label": "HelloResourceTest", "sublabel": "@VidocqTest (JUnit)" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "JVM 25, runtime Vidocq 0.5.0, module com.acme.todo", "wraps": ["chappe", "foy", "kerckhoffs", "cassini", "hello", "products", "store", "jsonb", "vauban"] }
+  ],
+  "connections": [
+    { "id": "c1", "from": "client", "to": "chappe", "label": "HTTP :8080", "variant": "emphasis" },
+    { "id": "c2", "from": "chappe", "to": "foy", "label": "toutes les requêtes", "variant": "emphasis" },
+    { "id": "c3", "from": "foy", "to": "kerckhoffs", "label": "authentifie (Basic)", "variant": "security" },
+    { "id": "c4", "from": "foy", "to": "cassini", "label": "requête dans le contexte Foy" },
+    { "id": "c5", "from": "cassini", "to": "hello", "label": "/hello" },
+    { "id": "c6", "from": "cassini", "to": "products", "label": "/products (rôle admin)", "variant": "security" },
+    { "id": "c7", "from": "products", "to": "store", "label": "get / put / remove" },
+    { "id": "c8", "from": "cassini", "to": "jsonb", "label": "(dé)sérialise", "variant": "dashed" },
+    { "id": "c9", "from": "vauban", "to": "products", "label": "instancie", "variant": "dashed" },
+    { "id": "c10", "from": "test", "to": "hello", "label": "GET /hello", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "rose", "title": "Sécurité", "items": ["cassini-servlet ajouté au pom : les ressources REST passent désormais par Foy, donc par Kerckhoffs", "@RolesAllowed(admin) sur /products devrait donc s'appliquer ; non vérifié à l'exécution", "Identifiants admin/admin et user/user en clair dans SecurityConfig : acceptable en démo seulement"] },
+    { "dot": "cyan", "title": "Configuration actuelle", "items": ["vidocq.properties : vidocq.http.port=8080 et vidocq.rest.mode=auto", "TodoApplication (@ApplicationPath /) ajoutée : sans elle, Foy ne monte pas le servlet REST (404 constaté)", "Champollion JSON-B ajouté automatiquement ; aucun service de dev"] },
+    { "dot": "amber", "title": "Persistance", "items": ["Aucune base de données", "Magasin statique en mémoire, perdu au redémarrage"] },
+    { "dot": "emerald", "title": "Tests", "items": ["Seul /hello est testé (1 test, succès)", "/products n'a aucun test ni sur l'authentification, ni sur les rôles"] }
+  ]
+}

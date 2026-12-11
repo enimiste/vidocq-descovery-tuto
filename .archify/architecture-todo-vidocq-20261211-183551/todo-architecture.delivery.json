@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c0e289a8-d5b1-4532-96af-d1b920b3b377",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-183551/candidate.json",
+  "output": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-183551/todo-architecture.html",
+  "specification": {
+    "sha256": "32a731c229ffba2064e230c57bf799af0f8f922a95aa7b4ffcc710a553335555",
+    "bytes": 4051
+  },
+  "artifact": {
+    "sha256": "7f75d23f98d9cdc828162e8ea75dfaafe4a30a21c98a22c52a5114e0522ebe3d",
+    "bytes": 952451
+  }
+}

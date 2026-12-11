@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-11T15:46:50.876Z",
+  "specification": {
+    "path": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-160000/candidate.json",
+    "sha256": "5033e2bc638e80da95d05e0a2fcaa41a76f42904bb4ad44614bba96c580e3187",
+    "bytes": 2744
+  },
+  "artifact": {
+    "path": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-160000/todo-architecture.html",
+    "sha256": "aecd9d0e1a35615307e3ce3da13fab9944a2054763607ba6f68874a43dee7572",
+    "bytes": 945790
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "/opt/homebrew/Cellar/node@24/24.12.0/bin/node",
+        "/Users/neb/.claude_adservio_pro/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-160000/candidate.json",
+        "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-160000/todo-architecture.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "1a9f5e30-3b47-45b1-aee7-cb81be355bff",
+        "stage": "render",
+        "type": "architecture",
+        "input": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-160000/candidate.json",
+        "output": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-160000/todo-architecture.html",
+        "error": "Output target stability could not be determined safely before commit.",
+        "diagnostics": [
+          {
+            "code": "output/target-indeterminate",
+            "severity": "error",
+            "message": "Output target stability could not be determined safely before commit.",
+            "subject": {
+              "output": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-160000/.archify-delivery-7rpRiz/todo-architecture.html"
+            },
+            "evidence": {
+              "relation": {
+                "code": "candidate-changed-during-verification",
+                "filePath": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-160000/.archify-delivery-7rpRiz/.archify-render-68122-mxj5shj6-1.tmp"
+              }
+            },
+            "supportedFixes": [
+              "retry after other processes stop replacing or redirecting the output path"
+            ]
+          }
+        ],
+        "provenance": "failed",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "output/target-indeterminate",
+      "severity": "error",
+      "message": "Output target stability could not be determined safely before commit.",
+      "subject": {
+        "output": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-160000/.archify-delivery-7rpRiz/todo-architecture.html"
+      },
+      "evidence": {
+        "relation": {
+          "code": "candidate-changed-during-verification",
+          "filePath": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-160000/.archify-delivery-7rpRiz/.archify-render-68122-mxj5shj6-1.tmp"
+        }
+      },
+      "supportedFixes": [
+        "retry after other processes stop replacing or redirecting the output path"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-160000/review-2/todo-architecture.finalize.json",
+    "summaryReceipt": "/Users/neb/Documents/Projects.nosync/vidocq/todo/.archify/architecture-todo-vidocq-20261211-160000/review-2/todo-architecture.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-11T15:46:51.757Z",
+  "durationMs": 881,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-11T15:46:32.852Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}
